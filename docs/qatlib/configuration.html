@@ -137,9 +137,18 @@
 <p>There are parameters which can be tweaked to optimize for an
 application’s workload which might work in two modes:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="#qatlib-managed-mode"><span class="std std-ref">Managed Mode</span></a> (when the <code class="docutils literal notranslate"><span class="pre">qat</span></code> service is enabled) .</p></li>
+<li><p><a class="reference internal" href="#qatlib-managed-mode"><span class="std std-ref">Managed Mode</span></a> (when the <code class="docutils literal notranslate"><span class="pre">qat</span></code> service is enabled).</p></li>
 <li><p><a class="reference internal" href="#qatlib-standalone-mode"><span class="std std-ref">Standalone Mode</span></a> (without the <code class="docutils literal notranslate"><span class="pre">qat</span></code> service).</p></li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not mix managed and standalone modes. QATlib does not check whether processes
+in the two modes use the same virtual functions (VFs), and mixing modes can make
+VFs unavailable to some processes. Close standalone processes before starting
+the <code class="docutils literal notranslate"><span class="pre">qat</span></code> service (<code class="docutils literal notranslate"><span class="pre">qatmgr</span></code>).</p>
+<p>See <a class="reference internal" href="#qatlib-standalone-mode"><span class="std std-ref">Standalone Mode</span></a> for details, including
+container use cases.</p>
+</div>
 <section id="managed-mode">
 <span id="qatlib-managed-mode"></span><h2>Managed Mode<a class="headerlink" href="#managed-mode" title="Permalink to this headline"></a></h2>
 <p>In <em>Managed Mode</em>, <em>qatmgr</em> manages the allocation of the Virtual Function (VF) resources to
